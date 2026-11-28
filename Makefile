@@ -2,6 +2,7 @@
 BIN_DIR		=	bin
 SRC_DIR		=	src
 INC_DIR		=	inc
+TEST_DIR	=	test
 SUBMODULE_DIR	=	submodules
 
 RM	=	rm
@@ -31,7 +32,7 @@ CINC		+=	-I$(LIBFT_DIR)/inc
 CXXFLAGS	+=	$(CINC)
 CCFLAGS		+=	$(CINC)
 
-CDEBUG		:=	-g -fsanitize=address -fsanitize=leak
+CDEBUG		:=	-g #-fsanitize=address -fsanitize=leak
 CXXFLAGS	+=	$(CDEBUG)
 CCFLAGS		+=	$(CDEBUG)
 
@@ -43,7 +44,18 @@ NAME	=	libft_malloc.so
 
 DLIB	=	libft_malloc_$(HOSTTYPE).so
 
-OBJ	:=	main.o	\
+OBJ	:=	malloc.o		\
+		free.o			\
+		realloc.o		\
+		show_alloc_mem.o	\
+					\
+		alloc_zone.o		\
+		set_up_zones.o		\
+					\
+		ft_print_dec.o		\
+		ft_print_hex.o		\
+		ft_ultoa_dec_buff.o	\
+		ft_ultoa_hex_buff.o	\
 
 OBJ		:=	$(addprefix $(BIN_DIR)/, $(OBJ))
 
@@ -79,10 +91,16 @@ clean:
 
 fclean: clean
 	$(RM) $(RMFLAGS) $(NAME)
+	$(RM) $(RMFLAGS) $(DLIB)
 	make -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
+test:
+	$(CC) $(CCFLAGS) $(TEST_DIR)/test.c -o test.run -L./ -lft_malloc
+	bash ./run_with_my_malloc.sh ./test.run
+
+
 -include $(DEP)
 
-.PHONY:	all clean fclean re
+.PHONY:	all clean fclean re test

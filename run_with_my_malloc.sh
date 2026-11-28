@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+export LD_LIBRARY_PATH=.:$LD_LIBRARY_PATH
+
 if ls libft_malloc.so 1> /dev/null 2> /dev/null; then
 	export LD_PRELOAD=./libft_malloc.so;
 else

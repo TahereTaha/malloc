@@ -1,0 +1,60 @@
+#include "ft_malloc.h"
+
+#include <stddef.h>
+
+#include "utils.h"
+
+static size_t	print_block(struct mem_block *block)
+{
+	ft_print_hex((unsigned long)block->data);
+	write(1, " - ", 3);
+	ft_print_hex((unsigned long)block->data + block->size);
+	write(1, " : ", 3);
+	ft_print_dec(block->size);
+	write(1, " bytes\n", 7);
+	return (block->size);
+}
+
+static size_t	print_blocks(struct mem_block *node)
+{
+	size_t	size = 0;
+	while (node)
+	{
+		if (!node->free)
+			size += print_block(node);
+		node = node->next;
+	}
+	return (size);
+}
+
+static size_t	print_zone(struct mem_zone *zone, enum zone_type type)
+{
+	size_t	size = 0;
+	while (zone)
+	{
+		if (type == TINY)
+			write(1, "TINY", 4);
+		else if (type == SMALL)
+			write(1, "SMALL", 5);
+		else
+			write(1, "LARGE", 5);
+		write(1, " : ", 3);
+		ft_print_hex((unsigned long)zone);
+		write(1, "\n", 1);
+		size += print_blocks(zone->first_block);
+		zone = zone->next;
+	}
+	return (size);
+}
+
+void	show_alloc_mem(void)
+{
+	size_t	size = 0;
+	size += print_zone(g_zones.tiny, TINY);
+	size += print_zone(g_zones.small, SMALL);
+	size += print_zone(g_zones.large, LARGE);
+	write(1, "Total : ", 8);
+	ft_print_dec(size);
+	write(1, " bytes\n", 7);
+}
+
