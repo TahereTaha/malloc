@@ -1,6 +1,7 @@
 #include "ft_malloc.h"
 
 #include <stddef.h>
+#include <sys/mman.h>
 
 static struct mem_block	*first_fit_mem_block(size_t size)
 {
@@ -95,19 +96,62 @@ static void	*alloc_small(size_t size)
 	return (first->data);
 }
 
+static size_t	align_to_page(size_t size)
+{
+	size_t	page_count = 0;
+	page_count += size / PAGE_SIZE;
+	if (size % PAGE_SIZE)
+		page_count++;
+	return (page_count * PAGE_SIZE);
+}
+
 static void	*alloc_large(size_t size)
 {
-	write(1, "no_imlpemented\n", 15);
-	(void)size;
-	return (NULL);
+	size_t map_size = align_to_page(sizeof(struct mem_zone) + sizeof(struct mem_block) + size);
+
+	void	*mem;
+	mem = mmap(NULL, \
+			map_size, \
+			PROT_READ | PROT_WRITE, \
+			MAP_PRIVATE | MAP_ANONYMOUS, \
+			-1, 0);
+	
+	if (mem == MAP_FAILED)
+		return (NULL);
+	
+	struct mem_zone	*zone = mem;
+	zone->prev = NULL;
+	zone->next = NULL;
+	zone->type = LARGE;
+	zone->first_block = (struct mem_block *)(zone + 1);
+	if (!g_zone)
+		g_zone = zone;
+	else
+	{
+		struct mem_zone	*node = g_zone;
+		struct mem_zone	*last = NULL;
+		while (node)
+		{
+			last = node;
+			node = node->next;
+		}
+		last->next = zone;
+		zone->prev = last;
+	}
+	
+	struct mem_block	*block = zone->first_block;
+	block->prev = NULL;
+	block->next = NULL;
+	block->size = size;
+	block->data = block + 1;
+	block->free = 0;
+	return (block->data);
 }
 
 void	*malloc(size_t size)
 {
 	if (size == 0)
-	{
 		return (NULL);
-	}
 	size = ALIGN_16(size);
 	if (size < MAX_TINY_SIZE)
 		return (alloc_tiny(size));

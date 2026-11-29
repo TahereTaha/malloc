@@ -4,9 +4,7 @@
 
 void	*realloc(void *ptr, size_t size)
 {
-	write(1, "no_imlpemented\n", 15);
-	(void)ptr;
-	(void)size;
-	return (NULL);
+	free(ptr);
+	return (malloc(size));
 }
 

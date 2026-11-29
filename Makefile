@@ -99,7 +99,7 @@ fclean:
 re: fclean all
 
 test:
-	$(CC) $(CCFLAGS) $(TEST_DIR)/test.c -o $(TEST_DIR)/test.run -L./ -lft_malloc
+	$(CC) $(CCFLAGS) $(TEST_DIR)/test.c $(LIBS) -o $(TEST_DIR)/test.run -L./ -lft_malloc
 	bash ./run_with_my_malloc.sh $(TEST_DIR)/test.run
 
 

@@ -22,11 +22,6 @@ static size_t	print_blocks(struct mem_block *node)
 	{
 		if (!node->free)
 			size += print_block(node);
-		else
-		{
-			write(1, "free : ", 7);
-			print_block(node);
-		}
 		node = node->next;
 	}
 	return (size);
@@ -42,11 +37,11 @@ static size_t	print_zone(struct mem_zone *zone)
 	{
 		type = zone->type;
 		if (type == TINY)
-			write(1, "\tTINY", 5);
+			write(1, "TINY", 4);
 		else if (type == SMALL)
-			write(1, "\tSMALL", 6);
+			write(1, "SMALL", 5);
 		else
-			write(1, "\tLARGE", 6);
+			write(1, "LARGE", 5);
 		write(1, " : ", 3);
 		ft_print_hex((unsigned long)zone);
 		write(1, "\n", 1);

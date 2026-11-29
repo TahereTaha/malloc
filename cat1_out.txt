@@ -1,0 +1,108 @@
+
+BIN_DIR		=	bin
+SRC_DIR		=	src
+INC_DIR		=	inc
+TEST_DIR	=	test
+SUBMODULE_DIR	=	submodules
+
+RM	=	rm
+AR	=	ar
+AS	=	nasm
+CC	=	cc
+CXX	=	c++
+LD	=	ld
+
+RMFLAGS		:=	-rf
+ARFLAGS		:=	rcs
+ASFLAGS		:=	-felf64
+CCFLAGS		:=	-Wall -Wextra -Werror -MMD 
+CXXFLAGS	:=	-Wall -Wextra -Werror -MMD
+LDFLAGS		:=	
+
+LIBFT_DIR	=	$(SUBMODULE_DIR)/libft
+LIBFT		=	$(LIBFT_DIR)/libft.a
+
+SUBMODULE	=	$(LIBFT_DIR)
+LIBS		=	$(LIBFT)
+
+CINC		:=	-I$(BIN_DIR)
+CINC		+=	-I$(INC_DIR)
+CINC		+=	-I$(SRC_DIR)
+CINC		+=	-I$(LIBFT_DIR)/inc
+CXXFLAGS	+=	$(CINC)
+CCFLAGS		+=	$(CINC)
+
+CDEBUG		:=	-g #-fsanitize=address #-fsanitize=leak
+CXXFLAGS	+=	$(CDEBUG)
+CCFLAGS		+=	$(CDEBUG)
+
+ifeq ($(HOSTTYPE),)
+	HOSTTYPE	:=	$(shell uname -m)_$(shell uname -s)
+endif
+
+NAME	=	libft_malloc.so
+
+DLIB	=	libft_malloc_$(HOSTTYPE).so
+
+OBJ	:=	malloc.o		\
+		free.o			\
+		realloc.o		\
+		show_alloc_mem.o	\
+					\
+		alloc_zone.o		\
+					\
+		ft_print_dec.o		\
+		ft_print_hex.o		\
+		ft_ultoa_dec_buff.o	\
+		ft_ultoa_hex_buff.o	\
+
+OBJ		:=	$(addprefix $(BIN_DIR)/, $(OBJ))
+
+DEP		:=	$(OBJ:.o=.d)
+
+VPATH	+=	$(SRC_DIR)
+VPATH	+=	:$(SRC_DIR)/utils
+
+all:		$(BIN_DIR) $(NAME) Makefile
+
+$(NAME): $(DLIB)
+	ln -sf $(DLIB) $@
+	
+$(DLIB): $(LIBS) $(OBJ) Makefile
+	$(CC) $(CCFLAGS) $(OBJ) $(LIBS) -shared -o $@
+
+$(BIN_DIR)/%.o:	%.c Makefile
+	$(CC) $(CCFLAGS) -fPIC -c $< -o $@
+
+$(BIN_DIR):
+	@mkdir -p $@
+
+$(LIBFT):
+	@if [ ! -f $(LIBFT_DIR)/Makefile ]; then \
+		git submodule init ; \
+		git submodule update ; \
+	fi
+	make -C $(LIBFT_DIR)
+
+clean:
+	$(RM) $(RMFLAGS) $(BIN_DIR)
+	make -C $(LIBFT_DIR) clean
+
+fclean:
+	$(RM) $(RMFLAGS) $(BIN_DIR)
+	$(RM) $(RMFLAGS) $(NAME)
+	$(RM) $(RMFLAGS) $(DLIB)
+	$(RM) $(RMFLAGS) $(TEST_DIR)/test.run
+	$(RM) $(RMFLAGS) $(TEST_DIR)/test.d
+	make -C $(LIBFT_DIR) fclean
+
+re: fclean all
+
+test:
+	$(CC) $(CCFLAGS) $(TEST_DIR)/test.c -o $(TEST_DIR)/test.run -L./ -lft_malloc
+	bash ./run_with_my_malloc.sh $(TEST_DIR)/test.run
+
+
+-include $(DEP)
+
+.PHONY:	all clean fclean re test
