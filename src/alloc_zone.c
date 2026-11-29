@@ -6,7 +6,7 @@
 
 #include "libft_ext.h"
 
-struct zones	g_zones = {NULL, NULL, NULL};
+struct mem_zone	*g_zone = NULL;
 
 struct mem_zone	*alloc_zone(void)
 {
@@ -22,6 +22,7 @@ struct mem_zone	*alloc_zone(void)
 		return (NULL);
 
 	zone->next = NULL;
+	zone->prev = NULL;
 	zone->first_block = (struct mem_block *)(zone + 1);
 	struct mem_block	*first_block = zone->first_block;
 	first_block->next = NULL;

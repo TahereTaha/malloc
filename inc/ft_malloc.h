@@ -22,20 +22,6 @@ struct	mem_block
 }
 __attribute__ ((aligned (16)));
 
-struct	mem_zone 
-{
-	struct mem_zone		*next;
-	struct mem_block	*first_block;
-}
-__attribute__ ((aligned (16)));
-
-struct	zones
-{
-	struct mem_zone	*tiny;
-	struct mem_zone	*small;
-	struct mem_zone	*large;
-};
-
 enum	zone_type
 {
 	TINY,
@@ -43,7 +29,17 @@ enum	zone_type
 	LARGE
 };
 
-extern struct zones	g_zones;
+struct	mem_zone 
+{
+	struct mem_zone		*next;
+	struct mem_zone		*prev;
+	enum zone_type		type;
+	struct mem_block	*first_block;
+}
+__attribute__ ((aligned (16)));
+
+
+extern struct mem_zone	*g_zone;
 
 //	private or helper functions.
 

@@ -1,9 +1,67 @@
 #include "ft_malloc.h"
 
+#include <sys/mman.h>
 #include <stddef.h>
+
+static struct mem_block	*get_mem_block(void *ptr)
+{
+	return (&((struct mem_block *)ptr)[-1]);
+}
+
+static struct mem_zone	*get_mem_zone(void *ptr)
+{
+	struct mem_block	*node = get_mem_block(ptr);
+	while (node->prev)
+	{
+		node = node->prev;
+	}
+	return (&((struct mem_zone *)node)[-1]);
+}
+
+static int	is_zone_empty(struct mem_zone *zone)
+{
+	struct mem_block	*node = zone->first_block;
+	while (node)
+	{
+		if (!node->free)
+			return (0);
+		node = node->next;
+	}
+	return (1);
+}
+
+#include "utils.h"
 
 void	free(void *ptr)
 {
-	(void)ptr;
+	if (!ptr)
+		return ;
+	struct mem_block	*block = get_mem_block(ptr);
+	struct mem_zone		*zone = get_mem_zone(ptr);
+
+
+	block->free = 1;
+	if (is_zone_empty(zone))
+	{
+		if (!zone->prev && !zone->next)
+			g_zone = zone->next;
+		else if (!zone->prev)
+		{
+			g_zone = zone->next;
+			zone->next->prev = NULL;
+		}
+		else if (zone->next && zone->prev)
+		{
+			zone->prev->next = zone->next;
+			zone->next->prev = zone->prev;
+		}
+		else if (!zone->next)
+			zone->prev->next = NULL;
+		
+		if (zone->type == LARGE)
+			munmap(zone, block->size);
+		else
+			munmap(zone, PAGE_SIZE * 1);
+	}
 }
 

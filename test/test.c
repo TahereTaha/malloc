@@ -13,23 +13,28 @@ static void	test_case_1(void)
 {
 	char	*test_name = "\ntest 1\n\n";
 	write(1, test_name, ft_strlen(test_name));
-	if (!malloc(17))
-		write(1, "err\n", 4);
-	if (!malloc(1))
-		write(1, "err\n", 4);
-	if (!malloc(24))
-		write(1, "err\n", 4);
-	if (!malloc(100))
-		write(1, "err\n", 4);
-	if (!malloc(200))
-		write(1, "err\n", 4);
-	int i = 0;
-	while (i < 500)
-	{
-		if (!malloc(30))
-			write(1, "err\n", 4);
-		i++;
-	}
+	void	*ptr_1 = malloc(17);
+	void	*ptr_2 = malloc(1);
+	void	*ptr_3 = malloc(1000);
+	void	*ptr_4 = malloc(24);
+	void	*ptr_5 = malloc(100);
+	void	*ptr_6 = malloc(200);
+	void	*ptr_7 = malloc(1000);
+	void	*ptr_8 = malloc(1000);
+	void	*ptr_9 = malloc(1000);
+	void	*ptr_10 = malloc(1000);
+	show_alloc_mem();
+	free(ptr_1);
+	free(ptr_2);
+	free(ptr_3);
+	free(ptr_4);
+	free(ptr_5);
+	free(ptr_6);
+	free(ptr_7);
+	show_alloc_mem();
+	free(ptr_8);
+	free(ptr_9);
+	free(ptr_10);
 	show_alloc_mem();
 }
 

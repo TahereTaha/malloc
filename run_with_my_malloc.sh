@@ -10,5 +10,8 @@ else
 	exit 1;
 fi
 
+#echo $LD_LIBRARY_PATH
+#echo $LD_PRELOAD
+
 $@
 
