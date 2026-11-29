@@ -69,7 +69,7 @@ $(NAME): $(DLIB)
 	ln -sf $(DLIB) $@
 	
 $(DLIB): $(LIBS) $(OBJ) Makefile
-	$(CC) $(CCFLAGS) $(OBJ) $(LIBS) -shared -o $(NAME)
+	$(CC) $(CCFLAGS) $(OBJ) $(LIBS) -shared -o $@
 
 $(BIN_DIR)/%.o:	%.c Makefile
 	$(CC) $(CCFLAGS) -fPIC -c $< -o $@
@@ -88,16 +88,19 @@ clean:
 	$(RM) $(RMFLAGS) $(BIN_DIR)
 	make -C $(LIBFT_DIR) clean
 
-fclean: clean
+fclean:
+	$(RM) $(RMFLAGS) $(BIN_DIR)
 	$(RM) $(RMFLAGS) $(NAME)
 	$(RM) $(RMFLAGS) $(DLIB)
+	$(RM) $(RMFLAGS) $(TEST_DIR)/test.run
+	$(RM) $(RMFLAGS) $(TEST_DIR)/test.d
 	make -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
 test:
-	$(CC) $(CCFLAGS) $(TEST_DIR)/test.c -o test.run -L./ -lft_malloc
-	bash ./run_with_my_malloc.sh ./test.run
+	$(CC) $(CCFLAGS) $(TEST_DIR)/test.c -o $(TEST_DIR)/test.run -L./ -lft_malloc
+	bash ./run_with_my_malloc.sh $(TEST_DIR)/test.run
 
 
 -include $(DEP)
