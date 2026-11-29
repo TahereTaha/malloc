@@ -50,7 +50,6 @@ OBJ	:=	malloc.o		\
 		show_alloc_mem.o	\
 					\
 		alloc_zone.o		\
-		set_up_zones.o		\
 					\
 		ft_print_dec.o		\
 		ft_print_hex.o		\

@@ -6,7 +6,7 @@
 
 //	usfulll defines.
 # define PAGE_SIZE sysconf(_SC_PAGESIZE)
-# define ALIGN_16(x) (((x) + 15 & ~15))
+# define ALIGN_16(x) ((((x) + 15) & ~15))
 # define MIN_TINY_SIZE		ALIGN_16(1)
 # define MAX_TINY_SIZE		128
 # define MIN_SMALL_SIZE		ALIGN_16(129)
@@ -48,8 +48,6 @@ extern struct zones	g_zones;
 //	private or helper functions.
 
 struct mem_zone	*alloc_zone(void);
-
-struct zones	set_up_zones(void);
 
 //	public functions.
 

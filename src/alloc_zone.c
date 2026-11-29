@@ -6,6 +6,8 @@
 
 #include "libft_ext.h"
 
+struct zones	g_zones = {NULL, NULL, NULL};
+
 struct mem_zone	*alloc_zone(void)
 {
 
