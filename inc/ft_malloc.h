@@ -45,12 +45,19 @@ extern struct mem_zone	*g_zone;
 
 struct mem_zone	*alloc_zone(void);
 
+//struct mem_zone		*get_mem_zone(void *ptr);
+//struct mem_block	*get_mem_block(void *ptr);
+
+void	print_malloc(void *ptr);
+void	print_free(void *ptr);
+
 //	public functions.
 
 void	show_alloc_mem(void);
 
 void	free(void *ptr);
 void	*malloc(size_t size);
+void	*calloc(size_t size, size_t len);
 void	*realloc(void *ptr, size_t size);
 
 # include <unistd.h>

@@ -39,8 +39,18 @@ static size_t	align_to_page(size_t size)
 	return (page_count * PAGE_SIZE);
 }
 
+#include "utils.h"
+
+void	print_free(void *ptr)
+{
+	write(1, "free:\t", 6);
+	ft_print_hex((unsigned long)ptr);
+	write(1, "\n", 1);
+}
+
 void	free(void *ptr)
 {
+//	print_free(ptr);
 	if (!ptr)
 		return ;
 	struct mem_block	*block = get_mem_block(ptr);

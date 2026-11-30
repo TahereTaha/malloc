@@ -45,6 +45,7 @@ NAME	=	libft_malloc.so
 DLIB	=	libft_malloc_$(HOSTTYPE).so
 
 OBJ	:=	malloc.o		\
+		calloc.o		\
 		free.o			\
 		realloc.o		\
 		show_alloc_mem.o	\

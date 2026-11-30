@@ -22,6 +22,11 @@ static size_t	print_blocks(struct mem_block *node)
 	{
 		if (!node->free)
 			size += print_block(node);
+		else
+		{
+			write(1, "free\t", 5);
+			print_block(node);
+		}
 		node = node->next;
 	}
 	return (size);
