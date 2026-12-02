@@ -3,6 +3,7 @@
 
 # include <stddef.h>
 
+# define DEBUG 0
 
 //	usfulll defines.
 # define PAGE_SIZE sysconf(_SC_PAGESIZE)
@@ -50,6 +51,7 @@ struct mem_zone	*alloc_zone(void);
 
 void	print_malloc(void *ptr);
 void	print_free(void *ptr);
+size_t	align_to_page(size_t size);
 
 //	public functions.
 
@@ -57,7 +59,6 @@ void	show_alloc_mem(void);
 
 void	free(void *ptr);
 void	*malloc(size_t size);
-void	*calloc(size_t size, size_t len);
 void	*realloc(void *ptr, size_t size);
 
 # include <unistd.h>

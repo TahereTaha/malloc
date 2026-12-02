@@ -45,7 +45,6 @@ NAME	=	libft_malloc.so
 DLIB	=	libft_malloc_$(HOSTTYPE).so
 
 OBJ	:=	malloc.o		\
-		calloc.o		\
 		free.o			\
 		realloc.o		\
 		show_alloc_mem.o	\
@@ -73,7 +72,7 @@ $(DLIB): $(LIBS) $(OBJ) Makefile
 	$(CC) $(CCFLAGS) $(OBJ) $(LIBS) -shared -o $@
 
 $(BIN_DIR)/%.o:	%.c Makefile
-	$(CC) $(CCFLAGS) -fPIC -c $< -o $@
+	$(CC) $(CCFLAGS) -fPIC -fvisibility=hidden -c $< -o $@
 
 $(BIN_DIR):
 	@mkdir -p $@
@@ -99,9 +98,9 @@ fclean:
 
 re: fclean all
 
-test:
+test:$(DLIB)
 	$(CC) $(CCFLAGS) $(TEST_DIR)/test.c $(LIBS) -o $(TEST_DIR)/test.run -L./ -lft_malloc
-	bash ./run_with_my_malloc.sh $(TEST_DIR)/test.run
+	./run_with_my_malloc.sh $(TEST_DIR)/test.run
 
 
 -include $(DEP)

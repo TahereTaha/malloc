@@ -65,7 +65,6 @@ static void	*alloc_tiny(size_t size)
 		first->next = second_half;
 	}
 	first->free = 0;
-//	print_malloc(first->data);
 	return (first->data);
 }
 
@@ -94,11 +93,11 @@ static void	*alloc_small(size_t size)
 		first->next = second_half;
 	}
 	first->free = 0;
-//	print_malloc(first->data);
 	return (first->data);
 }
 
-static size_t	align_to_page(size_t size)
+__attribute__ ((visibility ("default")))
+size_t	align_to_page(size_t size)
 {
 	size_t	page_count = 0;
 	page_count += size / PAGE_SIZE;
@@ -147,29 +146,22 @@ static void	*alloc_large(size_t size)
 	block->size = size;
 	block->data = block + 1;
 	block->free = 0;
-//	print_malloc(block->data);
 	return (block->data);
 }
 
-#include "utils.h"
-
-void	print_malloc(void *ptr)
-{
-	write(1, "malloc:\t", 8);
-	ft_print_hex((unsigned long)ptr);
-	write(1, "\n", 1);
-}
-
+__attribute__ ((visibility ("default")))
 void	*malloc(size_t size)
 {
-//	write(1, "\nP\n\n", 4);
 	if (size == 0)
 		return (NULL);
 	size = ALIGN_16(size);
+	void *alloc;
 	if (size < MAX_TINY_SIZE)
-		return (alloc_tiny(size));
+		alloc = alloc_tiny(size);
 	else if (size < MAX_SMALL_SIZE)
-		return (alloc_small(size));
-	return (alloc_large(size));
+		alloc = alloc_small(size);
+	else 
+		alloc = alloc_large(size);
+	return (alloc);
 }
 

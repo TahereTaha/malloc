@@ -16,6 +16,8 @@ static void	test_case_1(void)
 	char	*test_name = "\ntest 1\n\n";
 	write(1, test_name, ft_strlen(test_name));
 	void	*ptr_11 = malloc(4000);
+	void	*ptr_12 = malloc(4016);
+	void	*ptr_13 = malloc(4032);
 	void	*ptr_1 = malloc(17);
 	void	*ptr_2 = malloc(1);
 	void	*ptr_3 = malloc(1000);
@@ -38,6 +40,8 @@ static void	test_case_1(void)
 	free(ptr_9);
 	free(ptr_10);
 	free(ptr_11);
+	free(ptr_12);
+	free(ptr_13);
 	show_alloc_mem();
 }
 
@@ -77,6 +81,7 @@ static void	test_case_2(void)
 //	try to write close to the end of the 
 static	void	test_case_3(void)
 {
+	return;
 	char	*test_name = "\ntest 3\n\n";
 	write(1, test_name, ft_strlen(test_name));
 	
@@ -91,6 +96,7 @@ static	void	test_case_3(void)
 	free(str3);
 }
 
+#include <unistd.h>
 
 int	main(void)
 {

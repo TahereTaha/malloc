@@ -30,27 +30,9 @@ static int	is_zone_empty(struct mem_zone *zone)
 	return (1);
 }
 
-static size_t	align_to_page(size_t size)
-{
-	size_t	page_count = 0;
-	page_count += size / PAGE_SIZE;
-	if (size % PAGE_SIZE)
-		page_count++;
-	return (page_count * PAGE_SIZE);
-}
-
-#include "utils.h"
-
-void	print_free(void *ptr)
-{
-	write(1, "free:\t", 6);
-	ft_print_hex((unsigned long)ptr);
-	write(1, "\n", 1);
-}
-
+__attribute__ ((visibility ("default")))
 void	free(void *ptr)
 {
-//	print_free(ptr);
 	if (!ptr)
 		return ;
 	struct mem_block	*block = get_mem_block(ptr);

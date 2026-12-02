@@ -8,6 +8,7 @@
 
 struct mem_zone	*g_zone = NULL;
 
+__attribute__ ((visibility ("default")))
 struct mem_zone	*alloc_zone(void)
 {
 
@@ -28,7 +29,7 @@ struct mem_zone	*alloc_zone(void)
 	first_block->next = NULL;
 	first_block->prev = NULL;
 	first_block->data = first_block + 1;
-	first_block->size = ((void *)zone + PAGE_SIZE) - first_block->data;
+	first_block->size = PAGE_SIZE - sizeof(struct mem_zone) - sizeof(struct mem_block);
 	first_block->free = 1;
 	return (zone);
 }
