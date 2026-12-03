@@ -6,52 +6,39 @@
 # define DEBUG 0
 
 //	usfulll defines.
-# define PAGE_SIZE sysconf(_SC_PAGESIZE)
-# define ALIGN_16(x) ((((x) + 15) & ~15))
-# define MIN_TINY_SIZE		ALIGN_16(1)
+# define PAGE_SIZE		sysconf(_SC_PAGESIZE)
+# define MIN_TINY_SIZE		16
 # define MAX_TINY_SIZE		128
-# define MIN_SMALL_SIZE		ALIGN_16(129)
+# define MIN_SMALL_SIZE		144
 # define MAX_SMALL_SIZE 	1024
 
-struct	mem_block
+struct mem_block
 {
-	struct	mem_block	*next;
-	struct	mem_block	*prev;
-	void			*data;
-	size_t			size;
-	int			free;
-}
-__attribute__ ((aligned (16)));
-
-enum	zone_type
-{
-	TINY,
-	SMALL,
-	LARGE
+	unsigned int	prev_ofset;
+	unsigned int	size;
 };
 
-struct	mem_zone 
-{
-	struct mem_zone		*next;
-	struct mem_zone		*prev;
-	enum zone_type		type;
-	struct mem_block	*first_block;
-}
-__attribute__ ((aligned (16)));
+# define ZONE_BIT_TYPE_TINY	(1 << 0)
+# define ZONE_BIT_TYPE_SMALL	(1 << 1)
+# define ZONE_BIT_TYPE_LARGE	(1 << 2)
 
+struct mem_zone 
+{
+	void	*next;		// this value is page aligned. 
+				// the botom 3 bits encode what type of zone it is
+	struct mem_block;
+};
+
+# define IS_ZONE_TINY	(x) ((x)->next & ZONE_BIT_TYPE_TINY)
+# define IS_ZONE_SMALL	(x) ((x)->next & ZONE_BIT_TYPE_SMALL)
+# define IS_ZONE_LARGE	(x) ((x)->next & ZONE_BIT_TYPE_LARGE)
 
 extern struct mem_zone	*g_zone;
 
 //	private or helper functions.
 
-struct mem_zone	*alloc_zone(void);
-
-//struct mem_zone		*get_mem_zone(void *ptr);
-//struct mem_block	*get_mem_block(void *ptr);
-
-void	print_malloc(void *ptr);
-void	print_free(void *ptr);
-size_t	align_to_page(size_t size);
+size_t	align_up(size_t number, size_t aligment);
+size_t	align_down(size_t number, size_t aligment);
 
 //	public functions.
 
