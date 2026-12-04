@@ -49,8 +49,6 @@ OBJ	:=	malloc.o		\
 		realloc.o		\
 		show_alloc_mem.o	\
 					\
-		alloc_zone.o		\
-					\
 		ft_print_dec.o		\
 		ft_print_hex.o		\
 		ft_ultoa_dec_buff.o	\
