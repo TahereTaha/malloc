@@ -50,6 +50,7 @@ OBJ	:=	malloc.o		\
 		show_alloc_mem.o	\
 					\
 		get_zone_type.o		\
+		zone_type_range.o	\
 					\
 		ft_print_dec.o		\
 		ft_print_hex.o		\
