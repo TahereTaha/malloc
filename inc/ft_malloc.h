@@ -22,49 +22,77 @@
 # define MAX_TINY_SIZE		(MIN_SMALL_SIZE - 16)
 # define MIN_TINY_SIZE		(16)
 
+//
 // 	both pointers will allways point to 16 bytes alligned locations leaving free
 // the bottom 4 bits that will serve as bit fields to store diferent indicators.
+//
 // 	the memory block holds information on the allocation witch includes some 
-// status info and the next and previous block, other information like the size of 
-// the allocation are extrapolated from the position of the next block. 
-// 	if it is a zone header then the next will point to the next zone header and 
-// the prev will hold the location of the next block.
-// 	the bit field on next contains:
+// status info and the next block and the previous block on extra, other information 
+// like the size of the allocation are extrapolated from the position of the next
+// block.
+//
+// 	if it is a zone header then the extra will point to the next zone header.
+//
+// 	the bit field on the lower 4 bits of the first pointer:
 // 		- bottom 1st bit represents if the block is the zone header.
 // 		- bottom 2nd bit represents if the zone header is tiny.
 // 		- bottom 3rd bit represents if the zone header is small.
 // 		- bottom 4th bit represents if the zone header is large.
-// 	the bits field on prev contains:
+// 	the bit field on the lower 4 bits of the second pointer:
 // 		- bottom 1st bit represents if the memory block is free.
+
+
 struct mem_block
 {
-	void	*next;
-	void	*prev;
+	struct mem_block	*next_block;
+	struct mem_block	*extra;
 }
 __attribute__ ((aligned (16)));
 
-//	defines for the bit field on next
+//	defines for the bit field on the first pointer.
 # define BLOCK_BIT_HEADER_ZONE	(1 << 0)
 # define ZONE_BIT_TYPE_TINY	(1 << 1)
 # define ZONE_BIT_TYPE_SMALL	(1 << 2)
 # define ZONE_BIT_TYPE_LARGE	(1 << 3)
 
-//	defines for the bit field on prev
+//	defines for the bit field on the second pointer.
 # define BLOCK_BIT_FREE		(1 << 0)
 
-# define IS_BLOCK_ZONE_HEADER(x)	((unsigned long)((x)->next) & BLOCK_BIT_HEADER_ZONE)
-# define IS_ZONE_TINY(x)		((unsigned long)((x)->next) & ZONE_BIT_TYPE_TINY)
-# define IS_ZONE_SMALL(x)		((unsigned long)((x)->next) & ZONE_BIT_TYPE_SMALL)
-# define IS_ZONE_LARGE(x)		((unsigned long)((x)->next) & ZONE_BIT_TYPE_LARGE)
+# define IS_BLOCK_ZONE_HEADER(x) ((unsigned long)( ((void **)(x))[0] ) & BLOCK_BIT_HEADER_ZONE)
+# define IS_ZONE_TINY(x)	 ((unsigned long)( ((void **)(x))[0] ) & ZONE_BIT_TYPE_TINY)
+# define IS_ZONE_SMALL(x)	 ((unsigned long)( ((void **)(x))[0] ) & ZONE_BIT_TYPE_SMALL)
+# define IS_ZONE_LARGE(x)	 ((unsigned long)( ((void **)(x))[0] ) & ZONE_BIT_TYPE_LARGE)
 
-# define IS_BLOCK_FREE(x)		((unsigned long)((x)->prev) & BLOCK_BIT_HEADER_ZONE)
+# define IS_BLOCK_FREE(x)	 ((unsigned long)( ((void **)(x))[1] ) & BLOCK_BIT_HEADER_ZONE)
+
+# define PAGE_LENGTH_ZONE_TINY	(7)
+# define PAGE_LENGTH_ZONE_SMALL	(100)
+
+# define ZONE_LIMIT_TINY(x)	((void *)(x) + PAGE_LENGTH_ZONE_TINY * PAGE_SIZE)
+# define ZONE_LIMIT_SMALL(x)	((void *)(x) + PAGE_LENGTH_ZONE_SMALL * PAGE_SIZE)
 
 extern struct mem_block	*g_zone;
 
+enum zone_type
+{
+	ZONE_TYPE_ERR,
+	ZONE_TYPE_TINY,
+	ZONE_TYPE_SMALL,
+	ZONE_TYPE_LARGE
+};
+
 //	private or helper functions.
 
-size_t	align_up(size_t number, size_t aligment);
-size_t	align_down(size_t number, size_t aligment);
+enum zone_type		zone_type_range(size_t size);
+
+enum zone_type		get_zone_type(struct mem_block *zone);
+size_t			get_block_size(struct mem_block *zone);
+
+struct mem_block	*get_first_fit(size_t size);
+
+struct mem_block	*alloc_tiny_zone(void);
+struct mem_block	*alloc_small_zone(void);
+struct mem_block	*alloc_large_zone(size_t size);
 
 //	public functions.
 
@@ -74,6 +102,6 @@ void	free(void *ptr);
 void	*malloc(size_t size);
 void	*realloc(void *ptr, size_t size);
 
-# include <unistd.h>
+#include <unistd.h>
 
 #endif

@@ -49,8 +49,13 @@ OBJ	:=	malloc.o		\
 		realloc.o		\
 		show_alloc_mem.o	\
 					\
-		get_zone_type.o		\
 		zone_type_range.o	\
+					\
+		get_zone_type.o		\
+		get_block_size.o	\
+					\
+		alloc_tiny_zone.o	\
+		alloc_small_zone.o	\
 					\
 		ft_print_dec.o		\
 		ft_print_hex.o		\

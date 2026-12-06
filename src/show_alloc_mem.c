@@ -8,13 +8,8 @@ struct mem_block	*g_zone = NULL;
 
 static size_t	print_block(struct mem_block *block)
 {
-	struct	mem_block	*next;
-	if (IS_BLOCK_ZONE_HEADER(block))
-		next = (void *)ALIGN_DOWN16(block->prev);
-	else
-		next = (void *)ALIGN_DOWN16(block->next);
 	void	*data = block + 1;
-	size_t	size = (size_t)((void *)next - data);
+	size_t	size = get_block_size(block);
 	ft_print_hex((unsigned long)data);
 	write(1, " - ", 3);
 	ft_print_hex((unsigned long)data + size);
@@ -24,23 +19,19 @@ static size_t	print_block(struct mem_block *block)
 	return (size);
 }
 
-static size_t	print_blocks(struct mem_block *block)
+static size_t	print_blocks(struct mem_block *zone)
 {
 	size_t	size = 0;
 
-	size += print_block(block);
+	if (!IS_BLOCK_FREE(zone))
+		size += print_block((void *)zone);
 
-	if (!IS_BLOCK_FREE(block))
-	{
-		size += print_block(block);
-	}
-
-	struct mem_block	*next = (void *)ALIGN_DOWN16(block->prev);
-	struct mem_block	*block_node = next;
+	struct mem_block	*block_node = (void *)ALIGN_DOWN16(zone->next_block);
 	while (block_node)
 	{
-		size += print_block(block_node);
-		block_node = (void  *)ALIGN_DOWN16(block_node->next);
+		if (!IS_BLOCK_FREE(block_node))
+			size += print_block(block_node);
+		block_node = (void  *)ALIGN_DOWN16(block_node->next_block);
 	}
 	return (size);
 }
@@ -52,7 +43,7 @@ static size_t	print_zones(void)
 	while (zone_node)
 	{
 		size += print_blocks(zone_node);
-		zone_node = (void *)ALIGN_DOWN16(zone_node->next);
+		zone_node = (void *)ALIGN_DOWN16(zone_node->extra);
 	}
 	return (size);
 }
