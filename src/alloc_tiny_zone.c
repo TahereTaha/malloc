@@ -12,7 +12,7 @@ struct mem_block	*alloc_tiny_zone(void)
 			-1, 0);
 	if (zone == MAP_FAILED)
 		return (NULL);
-	short	first_bitf = BLOCK_BIT_HEADER_ZONE | ZONE_TYPE_TINY;
+	short	first_bitf = BLOCK_BIT_HEADER_ZONE | ZONE_BIT_TYPE_TINY;
 	short	second_bitf = BLOCK_BIT_FREE;
 	void	*next_zone = NULL;
 	void	*next_block = (void *)zone + PAGE_SIZE * PAGE_LENGTH_ZONE_TINY;

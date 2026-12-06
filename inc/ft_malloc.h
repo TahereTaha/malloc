@@ -58,6 +58,9 @@ __attribute__ ((aligned (16)));
 //	defines for the bit field on the second pointer.
 # define BLOCK_BIT_FREE		(1 << 0)
 
+# define GET_1ST_BIT_FIELD(x)	 ((unsigned long)( ((void **)(x))[0] ) & 15)
+# define GET_2ND_BIT_FIELD(x)	 ((unsigned long)( ((void **)(x))[1] ) & 15)
+
 # define IS_BLOCK_ZONE_HEADER(x) ((unsigned long)( ((void **)(x))[0] ) & BLOCK_BIT_HEADER_ZONE)
 # define IS_ZONE_TINY(x)	 ((unsigned long)( ((void **)(x))[0] ) & ZONE_BIT_TYPE_TINY)
 # define IS_ZONE_SMALL(x)	 ((unsigned long)( ((void **)(x))[0] ) & ZONE_BIT_TYPE_SMALL)
@@ -70,6 +73,10 @@ __attribute__ ((aligned (16)));
 
 # define ZONE_LIMIT_TINY(x)	((void *)(x) + PAGE_LENGTH_ZONE_TINY * PAGE_SIZE)
 # define ZONE_LIMIT_SMALL(x)	((void *)(x) + PAGE_LENGTH_ZONE_SMALL * PAGE_SIZE)
+
+# define MIN_ALLOC_SIZE_TINY	(sizeof(struct mem_block) + MIN_TINY_SIZE)
+# define MIN_ALLOC_SIZE_SMALL	(sizeof(struct mem_block) + MIN_TINY_SMALL)
+# define MIN_ALLOC_SIZE_LARGE	(sizeof(struct mem_block) + MIN_TINY_LARGE)
 
 extern struct mem_block	*g_zone;
 

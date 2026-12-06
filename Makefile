@@ -57,6 +57,8 @@ OBJ	:=	malloc.o		\
 		alloc_tiny_zone.o	\
 		alloc_small_zone.o	\
 					\
+		get_first_fit.o		\
+					\
 		ft_print_dec.o		\
 		ft_print_hex.o		\
 		ft_ultoa_dec_buff.o	\

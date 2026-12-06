@@ -23,11 +23,14 @@ static size_t	print_blocks(struct mem_block *zone)
 {
 	size_t	size = 0;
 
+	enum	zone_type	type = get_zone_type(zone);
+
 	if (!IS_BLOCK_FREE(zone))
 		size += print_block((void *)zone);
 
 	struct mem_block	*block_node = (void *)ALIGN_DOWN16(zone->next_block);
-	while (block_node)
+	while (	(type == ZONE_TYPE_TINY && (void *)block_node < ZONE_LIMIT_TINY(zone)) || \
+		(type == ZONE_TYPE_SMALL && (void *)block_node < ZONE_LIMIT_SMALL(zone)))
 	{
 		if (!IS_BLOCK_FREE(block_node))
 			size += print_block(block_node);
@@ -42,6 +45,16 @@ static size_t	print_zones(void)
 	struct mem_block	*zone_node = g_zone;
 	while (zone_node)
 	{
+		enum zone_type type = get_zone_type(zone_node);
+		if (type == ZONE_TYPE_TINY)
+			write(1, "TINY", 4);
+		else if (type == ZONE_TYPE_SMALL)
+			write(1, "SMALL", 5);
+		else
+			write(1, "LARGE", 5);
+		write(1, " : ", 3);
+		ft_print_hex((unsigned long)zone_node);
+		write(1, "\n", 1);
 		size += print_blocks(zone_node);
 		zone_node = (void *)ALIGN_DOWN16(zone_node->extra);
 	}
