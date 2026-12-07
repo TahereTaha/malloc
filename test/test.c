@@ -32,6 +32,53 @@ static void	test_case_1(void)
 	show_alloc_mem();
 }
 
+//	allocate and dealocate many similar tiny allocations.
+static void	test_case_2(void)
+{
+	char	*test_name = "\ntest 2\n\n";
+	write(1, test_name, ft_strlen(test_name));
+	void	*alloc_arr[500];
+	show_alloc_mem();
+	int i = 0;
+	while(i < 500)
+	{
+		alloc_arr[i] = malloc(240);
+		i++;
+	}
+	show_alloc_mem();
+	i = 50;
+	while (i < 300)
+	{
+		free(alloc_arr[i]);
+		alloc_arr[i] = NULL;
+		i++;
+	}
+	show_alloc_mem();
+	i = 0;
+	while (i < 500)
+	{
+		free(alloc_arr[i]);
+		i++;
+	}
+	show_alloc_mem();
+	
+}
+
+//	allocate and dealocate many dissimilar tiny allocations.
+//static void	test_case_3(void)
+//{
+//	char	*test_name = "\ntest 3\n\n";
+//	write(1, test_name, ft_strlen(test_name));
+//
+//	void	*alloc_arr[1200];
+//	int i = 0;
+//	while (i < 1200)
+//	{
+//		alloc_arr[i] = malloc(i % 200);
+//		i++;
+//	}
+//}
+
 //	try to write and read information in diferent pointers.
 //static void	test_case_2(void)
 //{
@@ -89,7 +136,7 @@ int	main(void)
 {
 	test_case_0();
 	test_case_1();
-//	test_case_2();
+	test_case_2();
 //	test_case_3();
 }
 
