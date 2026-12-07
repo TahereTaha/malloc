@@ -2,6 +2,9 @@
 
 #include <stddef.h>
 #include <sys/mman.h>
+#include <stdlib.h>
+
+#include "utils.h"
 
 static void	*alloc_tiny(size_t size)
 {
@@ -28,6 +31,16 @@ static void	*alloc_tiny(size_t size)
 __attribute__ ((visibility ("default")))
 void	*malloc(size_t size)
 {
+#ifdef BONUS
+	char	*debug_level = getenv("MALLOC_DEBUG_LOG");
+	if (debug_level && debug_level[0] == '1')
+	{
+		write(1, "malloc: ", 8);
+		write(1, "request of: ", 12);
+		ft_print_dec(size);
+		write(1, "\n", 1);
+	}
+#endif
 	size = ALIGN_UP16(size);
 
 	void	*allocation;
@@ -38,15 +51,28 @@ void	*malloc(size_t size)
 	{
 	case ZONE_TYPE_TINY: 
 		allocation = alloc_tiny(size);
+		break ;
 	case ZONE_TYPE_SMALL:
 		write(1, "not implemented\n", 16);
 		allocation = NULL;
+		break ;
 	case ZONE_TYPE_LARGE:
 		write(1, "not implemented\n", 16);
 		allocation = NULL;
+		break ;
 	default :
 		allocation = NULL;
+		break ;
 	}
+#ifdef BONUS
+	if (debug_level && debug_level[0] == '1')
+	{
+		write(1, "malloc: ", 8);
+		write(1, "allocation at: ", 15);
+		ft_print_hex((unsigned long)allocation);
+		write(1, "\n", 1);
+	}
+#endif
 	return (allocation);
 }
 

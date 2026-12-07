@@ -3,11 +3,6 @@
 
 # include <stddef.h>
 
-# define DEBUG 0
-
-
-
-
 //	everithing will be aligned to 16 bytes.
 //	the granularity of every allocation will be down to 16 bytes.
 //	all allocation will have a block info in the previos 16 bytes of their start.
@@ -100,6 +95,12 @@ struct mem_block	*get_first_fit(size_t size);
 struct mem_block	*alloc_tiny_zone(void);
 struct mem_block	*alloc_small_zone(void);
 struct mem_block	*alloc_large_zone(size_t size);
+
+
+struct mem_block	*get_block(void *ptr);
+struct mem_block	*get_zone(void *ptr);
+
+int			is_zone_clear(struct mem_block *zone);
 
 //	public functions.
 

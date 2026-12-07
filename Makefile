@@ -36,6 +36,10 @@ CDEBUG		:=	-g #-fsanitize=address #-fsanitize=leak
 CXXFLAGS	+=	$(CDEBUG)
 CCFLAGS		+=	$(CDEBUG)
 
+ifneq ($(bonus),)
+	CCFLAGS		+=	-D BONUS
+endif
+
 ifeq ($(HOSTTYPE),)
 	HOSTTYPE	:=	$(shell uname -m)_$(shell uname -s)
 endif
@@ -56,6 +60,11 @@ OBJ	:=	malloc.o		\
 					\
 		alloc_tiny_zone.o	\
 		alloc_small_zone.o	\
+					\
+		get_block.o		\
+		get_zone.o		\
+					\
+		is_zone_clear.o		\
 					\
 		get_first_fit.o		\
 					\
