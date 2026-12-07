@@ -66,6 +66,8 @@ __attribute__ ((aligned (16)));
 # define PAGE_LENGTH_ZONE_TINY	(7)
 # define PAGE_LENGTH_ZONE_SMALL	(100)
 
+# define ZONE_BUFFER	(1)
+
 # define ZONE_LIMIT_TINY(x)	((void *)(x) + PAGE_LENGTH_ZONE_TINY * PAGE_SIZE)
 # define ZONE_LIMIT_SMALL(x)	((void *)(x) + PAGE_LENGTH_ZONE_SMALL * PAGE_SIZE)
 
@@ -103,6 +105,8 @@ struct mem_block	*get_zone(void *ptr);
 int			is_zone_clear(struct mem_block *zone);
 
 struct mem_block	*get_prev_zone(struct mem_block *zone);
+
+int			get_zone_count(enum zone_type type);
 
 //	public functions.
 

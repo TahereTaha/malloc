@@ -23,15 +23,15 @@ void	free(void *ptr)
 		return ;
 	struct mem_block	*block = get_block(ptr);
 	struct mem_block	*zone = get_zone(ptr);
+	enum zone_type		type = get_zone_type(zone);
 
 	block->extra = (void *)((unsigned long)block->extra | BLOCK_BIT_FREE);
-	//	free the zone
-	if (is_zone_clear(zone))
+	if (is_zone_clear(zone) && get_zone_count(type) > ZONE_BUFFER)
 	{
 		struct mem_block	*prev_zone = get_prev_zone(zone);
 
 		if (prev_zone == NULL)
-			g_zone = NULL;
+			g_zone = (void *)ALIGN_DOWN16((unsigned long)zone->extra);
 		else
 			prev_zone->extra = (void *)(GET_2ND_BIT_FIELD(prev_zone) \
 						| ALIGN_DOWN16((unsigned long)zone->extra));

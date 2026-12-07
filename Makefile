@@ -70,6 +70,8 @@ OBJ	:=	malloc.o		\
 					\
 		get_first_fit.o		\
 					\
+		get_zone_count.o	\
+					\
 		ft_print_dec.o		\
 		ft_print_hex.o		\
 		ft_ultoa_dec_buff.o	\
