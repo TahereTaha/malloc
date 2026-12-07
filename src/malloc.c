@@ -21,8 +21,8 @@ static void	*alloc_tiny(size_t size)
 		next_block->extra = (void *)(BLOCK_BIT_FREE | (unsigned long)block);
 
 		block->next_block = (void *)(GET_1ST_BIT_FIELD(block) | (unsigned long)next_block);
-		block->extra = (void *)((unsigned long)block->extra ^ BLOCK_BIT_FREE);
 	}
+	block->extra = (void *)((unsigned long)block->extra ^ BLOCK_BIT_FREE);
 
 	void	*data = block + 1;
 	return (data);
