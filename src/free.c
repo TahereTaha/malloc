@@ -22,15 +22,24 @@ void	free(void *ptr)
 	if (!ptr)
 		return ;
 	struct mem_block	*block = get_block(ptr);
-//	struct mem_block	*zone = get_zone(ptr);
-//
-//	//	free the zone
-//	if (is_zone_clear(zone))
-//	{
-//		if (IS_ZONE_LARGE(zone))
-//			munmap();
-//	}
+	struct mem_block	*zone = get_zone(ptr);
 
 	block->extra = (void *)((unsigned long)block->extra | BLOCK_BIT_FREE);
+	//	free the zone
+	if (is_zone_clear(zone))
+	{
+		struct mem_block	*prev_zone = get_prev_zone(zone);
+
+		if (IS_ZONE_LARGE(zone))
+			munmap(zone, get_block_size(zone) + sizeof(struct mem_block));
+		else if (IS_ZONE_SMALL(zone))
+			munmap(zone, PAGE_LENGTH_ZONE_SMALL * PAGE_SIZE);
+		else
+			munmap(zone, PAGE_LENGTH_ZONE_TINY * PAGE_SIZE);
+		if (prev_zone == NULL)
+			g_zone = NULL;
+		else
+			prev_zone->extra = (void *)(GET_1ST_BIT_FIELD(prev_zone));
+	}
 }
 

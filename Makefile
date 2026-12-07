@@ -66,6 +66,8 @@ OBJ	:=	malloc.o		\
 					\
 		is_zone_clear.o		\
 					\
+		get_prev_zone.o		\
+					\
 		get_first_fit.o		\
 					\
 		ft_print_dec.o		\

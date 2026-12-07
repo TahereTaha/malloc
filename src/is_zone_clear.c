@@ -6,7 +6,7 @@ int	is_zone_clear(struct mem_block *zone)
 
 	if (IS_ZONE_LARGE(zone) && IS_BLOCK_FREE(zone))
 		return (1);
-	else
+	else if (IS_ZONE_LARGE(zone))
 		return (0);
 	struct mem_block	*block_node = zone;
 	while (	(type == ZONE_TYPE_TINY && (void *)block_node < ZONE_LIMIT_TINY(zone)) || \

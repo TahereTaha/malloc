@@ -102,6 +102,8 @@ struct mem_block	*get_zone(void *ptr);
 
 int			is_zone_clear(struct mem_block *zone);
 
+struct mem_block	*get_prev_zone(struct mem_block *zone);
+
 //	public functions.
 
 void	show_alloc_mem(void);
