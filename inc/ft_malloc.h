@@ -11,7 +11,7 @@
 # define ALIGN_UP16(x)		(ALIGN_DOWN16((x) + 15))
 
 # define PAGE_SIZE		(sysconf(_SC_PAGESIZE))
-# define MIN_LARGE_SIZE 	(4098)
+# define MIN_LARGE_SIZE 	(4096)
 # define MAX_SMALL_SIZE		(MIN_LARGE_SIZE - 16)
 # define MIN_SMALL_SIZE		(256)
 # define MAX_TINY_SIZE		(MIN_SMALL_SIZE - 16)
@@ -70,8 +70,8 @@ __attribute__ ((aligned (16)));
 # define ZONE_LIMIT_SMALL(x)	((void *)(x) + PAGE_LENGTH_ZONE_SMALL * PAGE_SIZE)
 
 # define MIN_ALLOC_SIZE_TINY	(sizeof(struct mem_block) + MIN_TINY_SIZE)
-# define MIN_ALLOC_SIZE_SMALL	(sizeof(struct mem_block) + MIN_TINY_SMALL)
-# define MIN_ALLOC_SIZE_LARGE	(sizeof(struct mem_block) + MIN_TINY_LARGE)
+# define MIN_ALLOC_SIZE_SMALL	(sizeof(struct mem_block) + MIN_SMALL_SIZE)
+# define MIN_ALLOC_SIZE_LARGE	(sizeof(struct mem_block) + MIN_LARGE_SIZE)
 
 extern struct mem_block	*g_zone;
 
