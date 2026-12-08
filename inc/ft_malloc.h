@@ -117,7 +117,6 @@ int			get_zone_count(enum zone_type type);
 struct alloc_mutex
 {
 	int		inited;
-	int		nesting_level;
 	pthread_mutex_t	mutex;
 };
 
