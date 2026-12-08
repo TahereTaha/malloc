@@ -33,6 +33,11 @@ static size_t	print_blocks(struct mem_block *zone)
 	{
 		if (!IS_BLOCK_FREE(block_node))
 			size += print_block(block_node);
+//		else
+//		{
+//			write(1, "free: ", 6);
+//			size += print_block(block_node);
+//		}
 		block_node = (void  *)ALIGN_DOWN16(block_node->next_block);
 	}
 	return (size);

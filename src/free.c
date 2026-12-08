@@ -6,6 +6,42 @@
 
 #include "utils.h"
 
+#ifdef BONUS
+static int	defragment_up(void *ptr)
+{
+	struct mem_block	*block = get_block(ptr);
+	struct mem_block	*zone = block_get_zone(block);
+	enum zone_type		type = get_zone_type(zone);
+	
+	struct mem_block	*next = get_next_block(block, type);
+	
+	if (!next)
+		return (0);
+	if (!IS_BLOCK_FREE(next))
+		return (0);
+	struct mem_block	*next_next = get_next_block(next, type);
+	if (next_next)
+		next_next->extra = (void *)(GET_2ND_BIT_FIELD(next_next) | (unsigned long)block);
+	else
+		next_next = GET_BLOCK_NEXT(next);
+	block->next_block = (void *)(GET_1ST_BIT_FIELD(block) | (unsigned long)next_next);
+	return (1);
+}
+
+static void	*defragment_down(void *ptr)
+{
+	struct mem_block	*block = get_block(ptr);
+	
+	struct mem_block	*prev = get_prev_block(block);
+	if (!prev)
+		return (NULL);
+	if (!IS_BLOCK_FREE(prev))
+		return (NULL);
+	prev->next_block = (void *)(GET_1ST_BIT_FIELD(prev) | (unsigned long)GET_BLOCK_NEXT(block));
+	return (prev + 1);
+}
+#endif
+
 __attribute__ ((visibility ("default")))
 void	free(void *ptr)
 {
@@ -27,6 +63,15 @@ void	free(void *ptr)
 	enum zone_type		type = get_zone_type(zone);
 
 	block->extra = (void *)((unsigned long)block->extra | BLOCK_BIT_FREE);
+
+#ifdef BONUS
+	while (defragment_up(ptr));
+	void	*tmp_ptr = ptr;
+	while (tmp_ptr)
+		tmp_ptr = defragment_down(tmp_ptr);
+
+#endif
+	//	unmap zones.
 	if ((is_zone_clear(zone) && get_zone_count(type) > ZONE_BUFFER) || type == ZONE_TYPE_LARGE)
 	{
 		struct mem_block	*prev_zone = get_prev_zone(zone);

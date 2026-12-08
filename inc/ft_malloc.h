@@ -64,6 +64,7 @@ __attribute__ ((aligned (16)));
 # define IS_BLOCK_FREE(x)	 ((unsigned long)( ((void **)(x))[1] ) & BLOCK_BIT_HEADER_ZONE)
 
 # define PAGE_LENGTH_ZONE_TINY	(7)
+//# define PAGE_LENGTH_ZONE_SMALL	(2) // for testing defragmentations.
 # define PAGE_LENGTH_ZONE_SMALL	(100)
 
 # define ZONE_BUFFER	(1)
@@ -74,6 +75,9 @@ __attribute__ ((aligned (16)));
 # define MIN_ALLOC_SIZE_TINY	(sizeof(struct mem_block) + MIN_TINY_SIZE)
 # define MIN_ALLOC_SIZE_SMALL	(sizeof(struct mem_block) + MIN_SMALL_SIZE)
 # define MIN_ALLOC_SIZE_LARGE	(sizeof(struct mem_block) + MIN_LARGE_SIZE)
+
+# define GET_BLOCK_NEXT(x)	((void *) ALIGN_DOWN16((unsigned long)((x)->next_block)))
+# define GET_BLOCK_PREV(x)	((void *) ALIGN_DOWN16((unsigned long)((x)->extra)))
 
 extern struct mem_block		*g_zone;
 
@@ -101,6 +105,7 @@ struct mem_block	*alloc_large_zone(size_t size);
 
 struct mem_block	*get_block(void *ptr);
 struct mem_block	*get_zone(void *ptr);
+struct mem_block	*block_get_zone(struct mem_block *ptr);
 
 int			is_zone_clear(struct mem_block *zone);
 
@@ -109,6 +114,8 @@ struct mem_block	*get_last_zone(void);
 
 int			get_zone_count(enum zone_type type);
 
+struct mem_block	*get_next_block(struct mem_block *block, enum zone_type type);
+struct mem_block	*get_prev_block(struct mem_block *block);
 
 //	this function serves to indicate when to lock the mutex.
 

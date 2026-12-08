@@ -175,7 +175,7 @@ void	test_case_6(void)
 	show_alloc_mem();
 }
 
-//	allocate and dealocate many dissimilar small allocations.
+//	allocate and dealocate some large allocations.
 void	test_case_7(void)
 {
 	char	*test_name = "\ntest 7\n\n";
@@ -190,8 +190,40 @@ void	test_case_7(void)
 	free(ptr3);
 	show_alloc_mem();
 }
-
-#include <unistd.h>
+//	testng de defragmentation.
+void	test_case_8(void)
+{
+	char	*test_name = "\ntest 8\n\n";
+	write(1, test_name, ft_strlen(test_name));
+	write(1, "\nP1\n\n", 5);
+	show_alloc_mem();
+	void	*alloc_arr[32];
+	int	i = 0;
+	while (i < 32)
+	{
+		alloc_arr[i] = malloc(256);
+		i++;
+	}
+	write(1, "\nP2\n\n", 5);
+	show_alloc_mem();
+	i = 1;
+	while (i < 32)
+	{
+		free(alloc_arr[i]);
+		i++;
+	}
+	void	*ptr1 = malloc(256);
+	void	*ptr2 = malloc(256);
+	void	*ptr = malloc(2000);
+	write(1, "\nP3\n\n", 5);
+	show_alloc_mem();
+	free(ptr1);
+	free(ptr2);
+	free(ptr);
+	free(alloc_arr[0]);
+	write(1, "\nP4\n\n", 5);
+	show_alloc_mem();
+}
 
 int	main(void)
 {
@@ -203,5 +235,6 @@ int	main(void)
 	test_case_5();
 	test_case_6();
 	test_case_7();
+	test_case_8();
 }
 
