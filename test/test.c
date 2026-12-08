@@ -175,6 +175,22 @@ void	test_case_6(void)
 	show_alloc_mem();
 }
 
+//	allocate and dealocate many dissimilar small allocations.
+void	test_case_7(void)
+{
+	char	*test_name = "\ntest 7\n\n";
+	write(1, test_name, ft_strlen(test_name));
+	show_alloc_mem();
+	void	*ptr1 = malloc(23198);
+	void	*ptr2 = malloc(4096 * 4096);
+	void	*ptr3 = malloc(4096);
+	show_alloc_mem();
+	free(ptr1);
+	free(ptr2);
+	free(ptr3);
+	show_alloc_mem();
+}
+
 #include <unistd.h>
 
 int	main(void)
@@ -186,5 +202,6 @@ int	main(void)
 	test_case_4();
 	test_case_5();
 	test_case_6();
+	test_case_7();
 }
 

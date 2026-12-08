@@ -60,6 +60,7 @@ OBJ	:=	malloc.o		\
 					\
 		alloc_tiny_zone.o	\
 		alloc_small_zone.o	\
+		alloc_large_zone.o	\
 					\
 		get_block.o		\
 		get_zone.o		\
@@ -67,6 +68,7 @@ OBJ	:=	malloc.o		\
 		is_zone_clear.o		\
 					\
 		get_prev_zone.o		\
+		get_last_zone.o		\
 					\
 		get_first_fit.o		\
 					\

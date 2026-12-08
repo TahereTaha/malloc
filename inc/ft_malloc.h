@@ -105,6 +105,7 @@ struct mem_block	*get_zone(void *ptr);
 int			is_zone_clear(struct mem_block *zone);
 
 struct mem_block	*get_prev_zone(struct mem_block *zone);
+struct mem_block	*get_last_zone(void);
 
 int			get_zone_count(enum zone_type type);
 

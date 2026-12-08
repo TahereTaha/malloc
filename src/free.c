@@ -26,7 +26,7 @@ void	free(void *ptr)
 	enum zone_type		type = get_zone_type(zone);
 
 	block->extra = (void *)((unsigned long)block->extra | BLOCK_BIT_FREE);
-	if (is_zone_clear(zone) && get_zone_count(type) > ZONE_BUFFER)
+	if ((is_zone_clear(zone) && get_zone_count(type) > ZONE_BUFFER) || type == ZONE_TYPE_LARGE)
 	{
 		struct mem_block	*prev_zone = get_prev_zone(zone);
 

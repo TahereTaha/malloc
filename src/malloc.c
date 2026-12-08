@@ -50,6 +50,21 @@ static void	*alloc_small(size_t size)
 	return (data);
 }
 
+static void	*alloc_large(size_t size)
+{
+	struct mem_block	*zone = alloc_large_zone(size);
+	struct mem_block	*last_zone = get_last_zone();
+	if (!last_zone)
+		g_zone = zone;
+	else
+		last_zone->extra = (void *)((unsigned long)zone | \
+				(unsigned long)last_zone->extra);
+	
+	zone->extra = (void *)((unsigned long)zone->extra ^ BLOCK_BIT_FREE);
+	void	*data = zone + 1;
+	return (data);
+}
+
 __attribute__ ((visibility ("default")))
 void	*malloc(size_t size)
 {
@@ -78,8 +93,7 @@ void	*malloc(size_t size)
 		allocation = alloc_small(size);
 		break ;
 	case ZONE_TYPE_LARGE:
-		write(1, "not implemented\n", 16);
-		allocation = NULL;
+		allocation = alloc_large(size);
 		break ;
 	default :
 		allocation = NULL;
