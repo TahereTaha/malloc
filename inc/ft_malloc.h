@@ -75,7 +75,7 @@ __attribute__ ((aligned (16)));
 # define MIN_ALLOC_SIZE_SMALL	(sizeof(struct mem_block) + MIN_SMALL_SIZE)
 # define MIN_ALLOC_SIZE_LARGE	(sizeof(struct mem_block) + MIN_LARGE_SIZE)
 
-extern struct mem_block	*g_zone;
+extern struct mem_block		*g_zone;
 
 enum zone_type
 {
@@ -108,6 +108,24 @@ struct mem_block	*get_prev_zone(struct mem_block *zone);
 struct mem_block	*get_last_zone(void);
 
 int			get_zone_count(enum zone_type type);
+
+
+//	this function serves to indicate when to lock the mutex.
+
+# ifdef BONUS
+#  include <pthread.h>
+struct alloc_mutex
+{
+	int		inited;
+	int		nesting_level;
+	pthread_mutex_t	mutex;
+};
+
+extern struct alloc_mutex	g_mutex;
+
+void	enter_mutex_alloc(void);
+void	exit_mutex_alloc(void);
+# endif
 
 //	public functions.
 

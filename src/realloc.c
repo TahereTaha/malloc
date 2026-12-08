@@ -7,6 +7,9 @@
 __attribute__ ((visibility ("default")))
 void	*realloc(void *ptr, size_t size)
 {
+#ifdef BONUS
+	enter_mutex_alloc();
+#endif
 	void	*new_alloc = malloc(size);
 	struct mem_block	*block = get_block(ptr);
 
@@ -17,5 +20,8 @@ void	*realloc(void *ptr, size_t size)
 	else
 		ft_memcpy(new_alloc, ptr, size);
 	free(ptr);
+#ifdef BONUS
+	exit_mutex_alloc();
+#endif
 	return (new_alloc);
 }

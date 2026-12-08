@@ -4,7 +4,6 @@
 
 #include "utils.h"
 
-struct mem_block	*g_zone = NULL;
 
 static size_t	print_block(struct mem_block *block)
 {
@@ -64,10 +63,16 @@ static size_t	print_zones(void)
 __attribute__ ((visibility ("default")))
 void	show_alloc_mem(void)
 {
+#ifdef BONUS
+	enter_mutex_alloc();
+#endif
 	size_t	size = 0;
 	size += print_zones();
 	write(1, "Total : ", 8);
 	ft_print_dec(size);
 	write(1, " bytes\n", 7);
+#ifdef BONUS
+	exit_mutex_alloc();
+#endif
 }
 

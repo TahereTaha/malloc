@@ -10,6 +10,7 @@ __attribute__ ((visibility ("default")))
 void	free(void *ptr)
 {
 #ifdef BONUS
+	enter_mutex_alloc();
 	char	*debug_level = getenv("MALLOC_DEBUG_LOG");
 	if (debug_level && debug_level[0] == '1')
 	{
@@ -43,5 +44,8 @@ void	free(void *ptr)
 		else
 			munmap(zone, PAGE_LENGTH_ZONE_TINY * PAGE_SIZE);
 	}
+#ifdef BONUS
+	exit_mutex_alloc();
+#endif
 }
 

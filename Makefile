@@ -73,6 +73,8 @@ OBJ	:=	malloc.o		\
 		get_first_fit.o		\
 					\
 		get_zone_count.o	\
+		inside_alloc.o		\
+		globals.o		\
 					\
 		ft_print_dec.o		\
 		ft_print_hex.o		\

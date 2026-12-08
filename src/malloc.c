@@ -69,6 +69,7 @@ __attribute__ ((visibility ("default")))
 void	*malloc(size_t size)
 {
 #ifdef BONUS
+	enter_mutex_alloc();
 	char	*debug_level = getenv("MALLOC_DEBUG_LOG");
 	if (debug_level && debug_level[0] == '1')
 	{
@@ -107,6 +108,7 @@ void	*malloc(size_t size)
 		ft_print_hex((unsigned long)allocation);
 		write(1, "\n", 1);
 	}
+	exit_mutex_alloc();
 #endif
 	return (allocation);
 }
