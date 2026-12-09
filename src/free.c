@@ -57,7 +57,12 @@ void	free(void *ptr)
 	}
 #endif
 	if (!ptr)
+	{
+#ifdef BONUS
+		exit_mutex_alloc();
+#endif
 		return ;
+	}
 	struct mem_block	*block = get_block(ptr);
 	struct mem_block	*zone = get_zone(ptr);
 	enum zone_type		type = get_zone_type(zone);

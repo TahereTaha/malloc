@@ -22,7 +22,9 @@ static size_t	print_blocks(struct mem_block *zone)
 {
 	size_t	size = 0;
 
+#ifdef BONUS
 	char	*debug_level = getenv("MALLOC_DEBUG_LOG");
+#endif
 	enum	zone_type	type = get_zone_type(zone);
 
 	if (!IS_BLOCK_FREE(zone))
