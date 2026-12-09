@@ -71,7 +71,7 @@ void	*malloc(size_t size)
 #ifdef BONUS
 	enter_mutex_alloc();
 	char	*debug_level = getenv("MALLOC_DEBUG_LOG");
-	if (debug_level && debug_level[0] == '1')
+	if (debug_level && (debug_level[0] == '1' || debug_level[0] == '2'))
 	{
 		write(1, "malloc: ", 8);
 		write(1, "request of: ", 12);
@@ -101,7 +101,7 @@ void	*malloc(size_t size)
 		break ;
 	}
 #ifdef BONUS
-	if (debug_level && debug_level[0] == '1')
+	if (debug_level && (debug_level[0] == '1' || debug_level[0] == '2'))
 	{
 		write(1, "malloc: ", 8);
 		write(1, "allocation at: ", 15);

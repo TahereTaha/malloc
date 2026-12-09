@@ -4,6 +4,10 @@
 
 struct mem_block	*alloc_tiny_zone(void)
 {
+//#ifdef BONUS
+//	write(1, "allocating zone size ", 21);
+//	write(1, "tiny");
+//#endif
 	struct mem_block	*zone;
 	zone	= mmap(NULL, \
 			PAGE_SIZE * PAGE_LENGTH_ZONE_TINY, \
