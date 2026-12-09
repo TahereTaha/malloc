@@ -1,9 +1,18 @@
 #include "ft_malloc.h"
 
 #include <sys/mman.h>
+#include <stdlib.h>
 
 struct mem_block	*alloc_large_zone(size_t size)
 {
+#ifdef BONUS
+	char	*debug_level = getenv("MALLOC_DEBUG_LOG");
+	if (debug_level && debug_level[0] == '2')
+	{
+		write(1, "allocating zone size ", 21);
+		write(1, "large\n", 6);
+	}
+#endif
 	size = (size + sizeof(struct mem_block) + PAGE_SIZE - 1) & ~(PAGE_SIZE - 1);
 	struct mem_block	*zone;
 	zone	= mmap(NULL, \

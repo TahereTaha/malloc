@@ -1,9 +1,9 @@
 #include "ft_malloc.h"
 
 #include <stddef.h>
+#include <stdlib.h>
 
 #include "utils.h"
-
 
 static size_t	print_block(struct mem_block *block)
 {
@@ -22,6 +22,7 @@ static size_t	print_blocks(struct mem_block *zone)
 {
 	size_t	size = 0;
 
+	char	*debug_level = getenv("MALLOC_DEBUG_LOG");
 	enum	zone_type	type = get_zone_type(zone);
 
 	if (!IS_BLOCK_FREE(zone))
@@ -33,11 +34,13 @@ static size_t	print_blocks(struct mem_block *zone)
 	{
 		if (!IS_BLOCK_FREE(block_node))
 			size += print_block(block_node);
-//		else
-//		{
-//			write(1, "free: ", 6);
-//			size += print_block(block_node);
-//		}
+#ifdef BONUS
+		else if (debug_level && (debug_level[0] == '1' || debug_level[0] == '2'))
+		{
+			write(1, "free: ", 6);
+			size += print_block(block_node);
+		}
+#endif
 		block_node = (void  *)ALIGN_DOWN16(block_node->next_block);
 	}
 	return (size);
