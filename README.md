@@ -9,4 +9,4 @@ it implemets some debuging features accecible through an enviroment variable cal
 - 2: will log any new zone allocations and diferent status of internal functions.
 
 # Instructions
-# Resources
+# Resources 
