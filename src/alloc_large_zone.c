@@ -5,7 +5,7 @@
 
 struct mem_block	*alloc_large_zone(size_t size)
 {
-#ifdef BONUS
+#ifdef BONUS_DEBUG_LOG
 	char	*debug_level = getenv("MALLOC_DEBUG_LOG");
 	if (debug_level && debug_level[0] == '2')
 	{

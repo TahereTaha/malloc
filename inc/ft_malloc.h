@@ -17,6 +17,16 @@
 # define MAX_TINY_SIZE		(MIN_SMALL_SIZE - 16)
 # define MIN_TINY_SIZE		(16)
 
+# ifdef BONUS
+
+#  define BONUS_THREADED
+#  define BONUS_DEBUG_LOG
+#  define BONUS_DEFRAGMENT
+#  define BONUS_HISTORY
+#  define BONUS_HEX_DUMP
+
+# endif
+
 //
 // 	both pointers will allways point to 16 bytes alligned locations leaving free
 // the bottom 4 bits that will serve as bit fields to store diferent indicators.
@@ -119,7 +129,7 @@ struct mem_block	*get_prev_block(struct mem_block *block);
 
 //	this function serves to indicate when to lock the mutex.
 
-# ifdef BONUS
+# ifdef BONUS_THREADED
 #  include <pthread.h>
 struct alloc_mutex
 {

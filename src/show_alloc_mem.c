@@ -22,7 +22,7 @@ static size_t	print_blocks(struct mem_block *zone)
 {
 	size_t	size = 0;
 
-#ifdef BONUS
+#ifdef BONUS_DEBUG_LOG
 	char	*debug_level = getenv("MALLOC_DEBUG_LOG");
 #endif
 	enum	zone_type	type = get_zone_type(zone);
@@ -36,7 +36,7 @@ static size_t	print_blocks(struct mem_block *zone)
 	{
 		if (!IS_BLOCK_FREE(block_node))
 			size += print_block(block_node);
-#ifdef BONUS
+#ifdef BONUS_DEBUG_LOG
 		else if (debug_level && (debug_level[0] == '1' || debug_level[0] == '2'))
 		{
 			write(1, "free: ", 6);
@@ -73,7 +73,7 @@ static size_t	print_zones(void)
 __attribute__ ((visibility ("default")))
 void	show_alloc_mem(void)
 {
-#ifdef BONUS
+#ifdef BONUS_THREADED
 	enter_mutex_alloc();
 #endif
 	size_t	size = 0;
@@ -81,7 +81,7 @@ void	show_alloc_mem(void)
 	write(1, "Total : ", 8);
 	ft_print_dec(size);
 	write(1, " bytes\n", 7);
-#ifdef BONUS
+#ifdef BONUS_THREADED
 	exit_mutex_alloc();
 #endif
 }

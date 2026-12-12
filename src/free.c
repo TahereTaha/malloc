@@ -6,7 +6,7 @@
 
 #include "utils.h"
 
-#ifdef BONUS
+#ifdef BONUS_DEFRAGMENT
 static int	defragment_up(void *ptr)
 {
 	struct mem_block	*block = get_block(ptr);
@@ -45,8 +45,10 @@ static void	*defragment_down(void *ptr)
 __attribute__ ((visibility ("default")))
 void	free(void *ptr)
 {
-#ifdef BONUS
+#ifdef BONUS_THREADED
 	enter_mutex_alloc();
+#endif
+#ifdef BONUS_DEBUG_LOG
 	char	*debug_level = getenv("MALLOC_DEBUG_LOG");
 	if (debug_level && debug_level[0] == '1')
 	{
@@ -58,7 +60,7 @@ void	free(void *ptr)
 #endif
 	if (!ptr)
 	{
-#ifdef BONUS
+#ifdef BONUS_THREADED
 		exit_mutex_alloc();
 #endif
 		return ;
@@ -69,13 +71,13 @@ void	free(void *ptr)
 
 	block->extra = (void *)((unsigned long)block->extra | BLOCK_BIT_FREE);
 
-#ifdef BONUS
+#ifdef BONUS_DEFRAGMENT
 	while (defragment_up(ptr));
 	void	*tmp_ptr = ptr;
 	while (tmp_ptr)
 		tmp_ptr = defragment_down(tmp_ptr);
-
 #endif
+
 	//	unmap zones.
 	if ((is_zone_clear(zone) && get_zone_count(type) > ZONE_BUFFER) || type == ZONE_TYPE_LARGE)
 	{
@@ -94,7 +96,7 @@ void	free(void *ptr)
 		else
 			munmap(zone, PAGE_LENGTH_ZONE_TINY * PAGE_SIZE);
 	}
-#ifdef BONUS
+#ifdef BONUS_THREADED
 	exit_mutex_alloc();
 #endif
 }

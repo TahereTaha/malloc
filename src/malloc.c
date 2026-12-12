@@ -68,8 +68,10 @@ static void	*alloc_large(size_t size)
 __attribute__ ((visibility ("default")))
 void	*malloc(size_t size)
 {
-#ifdef BONUS
+#ifdef BONUS_THREADED
 	enter_mutex_alloc();
+#endif
+#ifdef BONUS_DEBUG_LOG
 	char	*debug_level = getenv("MALLOC_DEBUG_LOG");
 	if (debug_level && (debug_level[0] == '1' || debug_level[0] == '2'))
 	{
@@ -100,7 +102,7 @@ void	*malloc(size_t size)
 		allocation = NULL;
 		break ;
 	}
-#ifdef BONUS
+#ifdef BONUS_DEBUG_LOG
 	if (debug_level && (debug_level[0] == '1' || debug_level[0] == '2'))
 	{
 		write(1, "malloc: ", 8);
@@ -108,6 +110,8 @@ void	*malloc(size_t size)
 		ft_print_hex((unsigned long)allocation);
 		write(1, "\n", 1);
 	}
+#endif
+#ifdef BONUS_THREADED
 	exit_mutex_alloc();
 #endif
 	return (allocation);

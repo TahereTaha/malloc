@@ -36,9 +36,33 @@ CDEBUG		:=	-g #-fsanitize=address #-fsanitize=leak
 CXXFLAGS	+=	$(CDEBUG)
 CCFLAGS		+=	$(CDEBUG)
 
+
+
 ifneq ($(bonus),)
 	CCFLAGS		+=	-D BONUS
 endif
+
+ifneq ($(bonus_threaded),)
+	CCFLAGS		+=	-D BONUS_THREADED
+endif
+
+ifneq ($(bonus_debug_log),)
+	CCFLAGS		+=	-D BONUS_DEBUG_LOG
+endif
+
+ifneq ($(bonus_defragment),)
+	CCFLAGS		+=	-D BONUS_DEFRAGMENT
+endif
+
+ifneq ($(bonus_history),)
+	CCFLAGS		+=	-D BONUS_HISTORY
+endif
+
+ifneq ($(bonus_hex_dump),)
+	CCFLAGS		+=	-D BONUS_HEX_DUMP
+endif
+
+
 
 ifeq ($(HOSTTYPE),)
 	HOSTTYPE	:=	$(shell uname -m)_$(shell uname -s)
