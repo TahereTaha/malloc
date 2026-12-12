@@ -266,6 +266,43 @@ void	test_case_9(void)
 }
 #endif
 
+#ifdef BONUS_HISTORY
+//	testing the history of the alloc .
+void	test_case_10(void)
+{
+	char	*test_name = "\ntest 8\n\n";
+	write(1, test_name, ft_strlen(test_name));
+
+	write(1, "\nP1\n\n", 5);
+	alloc_clear_history();
+	write(1, "\nP2\n\n", 5);
+	show_alloc_mem_history();
+	char	*ptr1 = malloc(10);
+	char	*ptr2 = malloc(10);
+	write(1, "\nP3\n\n", 5);
+	show_alloc_mem_history();
+	char	*ptr3 = malloc(10);
+	char	*ptr4 = malloc(10);
+	char	*ptr5 = malloc(10);
+	write(1, "\nP4\n\n", 5);
+	show_alloc_mem_history();
+	free(ptr1);
+	free(ptr3);
+	free(ptr5);
+	write(1, "\nP5\n\n", 5);
+	show_alloc_mem_history();
+	ptr1 = malloc(10);
+	write(1, "\nP6\n\n", 5);
+	show_alloc_mem_history();
+	free(ptr1);
+	free(ptr2);
+	free(ptr4);
+	write(1, "\nP7\n\n", 5);
+	show_alloc_mem_history();
+	alloc_clear_history();
+}
+#endif
+
 int	main(void)
 {
 	test_case_0();
@@ -279,6 +316,9 @@ int	main(void)
 	test_case_8();	// defragmentation test.
 #ifdef BONUS_HEX_DUMP
 	test_case_9();
+#endif
+#ifdef BONUS_HISTORY
+	test_case_10();
 #endif
 }
 

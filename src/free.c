@@ -48,6 +48,9 @@ void	free(void *ptr)
 #ifdef BONUS_THREADED
 	enter_mutex_alloc();
 #endif
+#ifdef BONUS_HISTORY
+	mem_history_add(ACTION_DEALLOC, ptr);
+#endif
 #ifdef BONUS_DEBUG_LOG
 	char	*debug_level = getenv("MALLOC_DEBUG_LOG");
 	if (debug_level && debug_level[0] == '1')

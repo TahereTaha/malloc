@@ -10,7 +10,7 @@ static char	*ft_uctoa_hex(unsigned char n)
 	char		*buff;
 	int		num_len = 2;
 	buff = static_buff;
-	
+
 	buff[num_len] = '\0';
 	buff[0] = '0';
 	buff[1] = '0';

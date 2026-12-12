@@ -148,6 +148,29 @@ void	show_alloc_mem_hex_dump_ptr(void *ptr);
 void	show_alloc_mem_hex_dump(void);
 
 # endif
+# ifdef BONUS_HISTORY
+
+enum allocator_action
+{
+	ACTION_ALLOC,
+	ACTION_DEALLOC
+};
+
+struct alloc_history
+{
+	struct alloc_history	*next;
+	enum allocator_action	action;
+	void			*ptr;
+};
+
+extern struct alloc_history	*g_history;
+
+void	mem_history_add(enum allocator_action action, void *ptr);
+
+void	show_alloc_mem_history(void);
+void	alloc_clear_history(void);
+
+# endif
 
 //	public functions.
 

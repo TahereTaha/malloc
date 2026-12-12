@@ -111,6 +111,9 @@ void	*malloc(size_t size)
 		write(1, "\n", 1);
 	}
 #endif
+#ifdef BONUS_HISTORY
+	mem_history_add(ACTION_ALLOC, allocation);
+#endif
 #ifdef BONUS_THREADED
 	exit_mutex_alloc();
 #endif

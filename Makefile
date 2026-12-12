@@ -103,6 +103,7 @@ OBJ	:=	malloc.o			\
 		get_prev_block.o		\
 						\
 		show_alloc_mem_hex_dump.o	\
+		alloc_history.o			\
 						\
 		ft_print_byte.o			\
 		ft_print_dec.o			\
