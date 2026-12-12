@@ -142,6 +142,12 @@ extern struct alloc_mutex	g_mutex;
 void	enter_mutex_alloc(void);
 void	exit_mutex_alloc(void);
 # endif
+# ifdef BONUS_HEX_DUMP
+
+void	show_alloc_mem_hex_dump_ptr(void *ptr);
+void	show_alloc_mem_hex_dump(void);
+
+# endif
 
 //	public functions.
 

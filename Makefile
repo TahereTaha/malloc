@@ -72,40 +72,43 @@ NAME	=	libft_malloc.so
 
 DLIB	=	libft_malloc_$(HOSTTYPE).so
 
-OBJ	:=	malloc.o		\
-		free.o			\
-		realloc.o		\
-		show_alloc_mem.o	\
-					\
-		zone_type_range.o	\
-					\
-		get_zone_type.o		\
-		get_block_size.o	\
-					\
-		alloc_tiny_zone.o	\
-		alloc_small_zone.o	\
-		alloc_large_zone.o	\
-					\
-		get_block.o		\
-		get_zone.o		\
-					\
-		is_zone_clear.o		\
-					\
-		get_prev_zone.o		\
-		get_last_zone.o		\
-					\
-		get_first_fit.o		\
-					\
-		get_zone_count.o	\
-		inside_alloc.o		\
-		globals.o		\
-		get_next_block.o	\
-		get_prev_block.o	\
-					\
-		ft_print_dec.o		\
-		ft_print_hex.o		\
-		ft_ultoa_dec_buff.o	\
-		ft_ultoa_hex_buff.o	\
+OBJ	:=	malloc.o			\
+		free.o				\
+		realloc.o			\
+		show_alloc_mem.o		\
+						\
+		zone_type_range.o		\
+						\
+		get_zone_type.o			\
+		get_block_size.o		\
+						\
+		alloc_tiny_zone.o		\
+		alloc_small_zone.o		\
+		alloc_large_zone.o		\
+						\
+		get_block.o			\
+		get_zone.o			\
+						\
+		is_zone_clear.o			\
+						\
+		get_prev_zone.o			\
+		get_last_zone.o			\
+						\
+		get_first_fit.o			\
+						\
+		get_zone_count.o		\
+		inside_alloc.o			\
+		globals.o			\
+		get_next_block.o		\
+		get_prev_block.o		\
+						\
+		show_alloc_mem_hex_dump.o	\
+						\
+		ft_print_byte.o			\
+		ft_print_dec.o			\
+		ft_print_hex.o			\
+		ft_ultoa_dec_buff.o		\
+		ft_ultoa_hex_buff.o		\
 
 OBJ		:=	$(addprefix $(BIN_DIR)/, $(OBJ))
 

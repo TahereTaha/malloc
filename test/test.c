@@ -190,6 +190,7 @@ void	test_case_7(void)
 	free(ptr3);
 	show_alloc_mem();
 }
+
 //	testng de defragmentation.
 void	test_case_8(void)
 {
@@ -225,6 +226,46 @@ void	test_case_8(void)
 	show_alloc_mem();
 }
 
+#ifdef BONUS_HEX_DUMP
+//	testing the hex dump of the memory.
+void	test_case_9(void)
+{
+	char	*test_name = "\ntest 8\n\n";
+	write(1, test_name, ft_strlen(test_name));
+	
+	char	*ptr1 = malloc(13);
+	ft_memset(ptr1, '\0', 13);
+
+	char	*ptr2 = malloc(15);
+	ft_memset(ptr2, 'a', 15);
+	
+	char	*ptr3 = malloc(300);
+	ft_memset(ptr3, 0xff, 300);
+
+	ptr3[3] = '\0';
+	ptr3[7] = '\0';
+	ptr3[100] = '\0';
+
+	char	*ptr4 = malloc(500);
+	ft_memset(ptr4, 'A', 500);
+
+	show_alloc_mem();	
+	write(1, "\nP1\n\n", 5);
+	show_alloc_mem_hex_dump();
+	write(1, "\nP2\n\n", 5);
+	show_alloc_mem_hex_dump_ptr(ptr1);
+	show_alloc_mem_hex_dump_ptr(ptr3);
+	write(1, "\nP3\n\n", 5);
+	show_alloc_mem();	
+	write(1, "\nP4\n\n", 5);
+	free(ptr1);
+	free(ptr2);
+	free(ptr3);
+	free(ptr4);
+	show_alloc_mem();	
+}
+#endif
+
 int	main(void)
 {
 	test_case_0();
@@ -235,6 +276,9 @@ int	main(void)
 	test_case_5();
 	test_case_6();
 	test_case_7();
-	test_case_8();
+	test_case_8();	// defragmentation test.
+#ifdef BONUS_HEX_DUMP
+	test_case_9();
+#endif
 }
 

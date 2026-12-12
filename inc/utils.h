@@ -17,6 +17,7 @@ enum	buffering_strat
 char	*ft_ultoa_dec_buff(unsigned long n, enum buffering_strat strat, char *buff);
 char	*ft_ultoa_hex_buff(unsigned long n, enum buffering_strat strat, char *buff);
 
+void	ft_print_byte(unsigned char n);
 void	ft_print_hex(unsigned long n);
 void	ft_print_dec(unsigned long n);
 
